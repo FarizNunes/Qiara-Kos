@@ -1,0 +1,303 @@
+body:has(.room-detail) {
+    background: #fff;
+}
+
+body:has(.room-detail) .top {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.room-detail {
+    max-width: 1440px;
+    padding-top: 24px;
+}
+
+.room-detail-heading {
+    margin: 22px 0 30px;
+}
+
+.room-detail-heading p {
+    margin: 0;
+}
+
+.room-detail-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 7px 0;
+}
+
+.room-detail-title h1 {
+    margin: 0;
+}
+
+.room-edit {
+    margin-bottom: 24px;
+}
+
+.room-edit-forms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+}
+
+.room-edit-forms button {
+    justify-self: start;
+}
+
+.room-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    grid-template-areas: "photos reservation" "info reservation";
+    gap: 22px 30px;
+    align-items: start;
+}
+
+.room-media {
+    grid-area: photos;
+    margin: 0;
+    min-width: 0;
+}
+
+.room-media figcaption {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+.room-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    height: clamp(235px, 29vw, 410px);
+}
+
+.room-gallery a {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f4f5f6;
+}
+
+.room-gallery a:first-child {
+    grid-row: 1 / -1;
+}
+
+.room-gallery:has(> a:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.room-gallery:has(> a:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.room-gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.room-gallery-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.room-gallery-more img {
+    display: block;
+    width: 94px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.room-reservation {
+    grid-area: reservation;
+    position: sticky;
+    top: 94px;
+}
+
+.room-reservation .btn {
+    width: 100%;
+    margin-top: 9px;
+    text-align: center;
+}
+
+.room-reservation h2 {
+    margin: 8px 0 2px;
+}
+
+.room-availability {
+    padding: 14px;
+    border-radius: 8px;
+    background: #f7f8fa;
+}
+
+.room-availability p,
+.room-help p {
+    margin-bottom: 0;
+}
+
+.room-help {
+    background: var(--blush);
+    border-color: var(--blush);
+}
+
+.room-information {
+    grid-area: info;
+}
+
+.room-detail :is(#informasi, #fasilitas, #peraturan, #reservasi) {
+    scroll-margin-top: 100px;
+}
+
+.room-section-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.room-section-links a {
+    padding: 10px 13px;
+    color: var(--ink);
+    font-size: .9rem;
+    border-bottom: 2px solid transparent;
+}
+
+.room-section-links a:is(:hover, :focus-visible),
+.room-detail:has(#informasi:target) a[href="#informasi"],
+.room-detail:has(#fasilitas:target) a[href="#fasilitas"],
+.room-detail:has(#peraturan:target) a[href="#peraturan"] {
+    border-color: var(--pink);
+}
+
+.room-information .panel:target {
+    border-color: #e9a4c5;
+}
+
+.room-specs,
+.room-facilities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+}
+
+.room-specs dt {
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+.room-specs dd {
+    margin: 4px 0 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.room-facilities,
+.room-rules {
+    list-style: none;
+    padding: 0;
+}
+
+.room-facilities li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.room-facility-icon {
+    display: grid;
+    flex: 0 0 32px;
+    place-items: center;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--blush);
+}
+
+.room-facility-icon::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: url("../images/fasilitas.png") no-repeat;
+    background-size: 576px 24px;
+    background-position: calc(-24px * var(--facility-icon-index)) 0;
+}
+
+.room-rules li {
+    position: relative;
+    padding-left: 24px;
+}
+
+.room-rules li + li {
+    margin-top: 12px;
+}
+
+.room-rules li::before {
+    position: absolute;
+    left: 0;
+    content: "–";
+    color: var(--muted);
+}
+
+.room-facility-groups > div + div {
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 24px;
+}
+
+.room-photo-dialog {
+    width: min(850px, calc(100% - 32px));
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.room-photo-dialog::backdrop {
+    background: #182129d9;
+}
+
+.room-photo-dialog img {
+    display: block;
+    width: 100%;
+    max-height: 65dvh;
+    object-fit: contain;
+    margin: 12px 0;
+    background: #f7f8fa;
+}
+
+.room-photo-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+@media (max-width: 720px) {
+    .room-edit-forms {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .room-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "photos" "reservation" "info";
+    }
+
+    .room-reservation {
+        position: static;
+    }
+
+    .room-detail-heading {
+        margin-bottom: 20px;
+    }
+}
